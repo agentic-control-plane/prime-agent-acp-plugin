@@ -18,8 +18,10 @@ Because Prime Agent is a hard fork of pi-mono that kept pi's typed extension API
 
 ## Install
 
+Prime Agent requires Node.js 22.8 or newer. This command selects only Prime Agent and connects it to an ACP workspace.
+
 ```sh
-curl -sf https://agenticcontrolplane.com/install.sh | bash
+curl -sf https://agenticcontrolplane.com/install.sh | bash -s -- --only=prime-agent
 ```
 
 That detects Prime Agent, drops this extension at `~/.prime/agent/extensions/acp.ts`, opens your browser once to sign in, and saves the key to `~/.acp/credentials`, which the extension reads on its own. There is no token to copy and nothing to export.
@@ -42,6 +44,10 @@ To confirm it loaded, look for the first governed call in your [activity log](ht
 </details>
 
 The extension imports only a **type** from Prime Agent (erased at runtime) and Node built-ins, so it has zero dependencies and no build step. It runs as-is the moment Prime Agent discovers it.
+
+## Verify your first call
+
+Use `/reload` or start a fresh Prime Agent session so its worker loads the extension. Ask the agent to run `pwd` using its shell tool. Look for the decision in [Activity → Calls](https://cloud.agenticcontrolplane.com/activity). If the call is missing, check [extension loading and the resident daemon](#troubleshooting).
 
 ## How it works
 
